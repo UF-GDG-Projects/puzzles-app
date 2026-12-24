@@ -2,52 +2,62 @@
 <html>
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- Loads the Blockly library -->
-  <script src="https://unpkg.com/blockly/blockly.min.js"></script>
+  <!-- Load Blockly and the font used by the workspace. -->
+  <script src="https://unpkg.com/blockly@13.5.1/blockly.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
+    /* Let Blockly fill the WebView; theme block outlines consistently. */
     html, body, #blocklyDiv {
       height: 100%;
       width: 100%;
       margin: 0;
     }
+
+    #blocklyDiv .blocklyPath {
+      stroke-width: 2px;
+    }
+
   </style>
 </head>
 <body>
   <div id="blocklyDiv"></div>
 
   <script>
-    // 1. Define custom mascot blocks
+    // Define the game-action blocks and visual-only blocks for testing fields
+    // and input layouts.
     Blockly.common.defineBlocksWithJsonArray([
       {
         type: 'mascot_move_up',
-        message0: 'move up',
+        message0: '↑',
         previousStatement: null,
         nextStatement: null,
-        colour: 210,
+        style: 'logic_blocks',
         tooltip: 'Move the mascot one step up',
       },
       {
         type: 'mascot_move_down',
-        message0: 'move down',
+        message0: '↓',
         previousStatement: null,
         nextStatement: null,
-        colour: 210,
+        style: 'logic_blocks',
         tooltip: 'Move the mascot one step down',
       },
       {
         type: 'mascot_move_left',
-        message0: 'move left',
+        message0: '←',
         previousStatement: null,
         nextStatement: null,
-        colour: 210,
+        style: 'logic_blocks',
         tooltip: 'Move the mascot one step left',
       },
       {
         type: 'mascot_move_right',
-        message0: 'move right',
+        message0: '→',
         previousStatement: null,
         nextStatement: null,
-        colour: 210,
+        style: 'logic_blocks',
         tooltip: 'Move the mascot one step right',
       },
       {
@@ -55,7 +65,7 @@
         message0: 'start drawing path',
         previousStatement: null,
         nextStatement: null,
-        colour: 160,
+        style: 'text_blocks',
         tooltip: 'Start drawing a path behind the mascot',
       },
       {
@@ -63,7 +73,7 @@
         message0: 'stop drawing path',
         previousStatement: null,
         nextStatement: null,
-        colour: 160,
+        style: 'text_blocks',
         tooltip: 'Stop drawing a path behind the mascot',
       },
       {
@@ -86,12 +96,115 @@
         ],
         previousStatement: null,
         nextStatement: null,
-        colour: 290,
+        style: 'list_blocks',
         tooltip: 'Change the color of the path the mascot draws',
+      },
+      {
+        // Demo blocks show fields and connection shapes without game behavior.
+        type: 'demo_fields',
+        message0: 'demo fields: %1 %2 %3',
+        args0: [
+          { type: 'field_input', name: 'TEXT', text: 'sample' },
+          { type: 'field_number', name: 'NUMBER', value: 3 },
+          { type: 'field_checkbox', name: 'CHECKED', checked: true },
+        ],
+        previousStatement: null,
+        nextStatement: null,
+        style: 'text_blocks',
+        tooltip: 'Shows text, number, and checkbox fields',
+      },
+      {
+        type: 'demo_dropdown',
+        message0: 'demo dropdown %1',
+        args0: [
+          {
+            type: 'field_dropdown',
+            name: 'OPTION',
+            options: [
+              ['first', 'FIRST'],
+              ['second', 'SECOND'],
+              ['third', 'THIRD'],
+            ],
+          },
+        ],
+        previousStatement: null,
+        nextStatement: null,
+        style: 'list_blocks',
+        tooltip: 'Shows a dropdown field',
+      },
+      {
+        type: 'demo_colour',
+        message0: 'demo color %1',
+        args0: [
+          { type: 'field_colour', name: 'COLOUR', colour: '#fa4616' },
+        ],
+        previousStatement: null,
+        nextStatement: null,
+        style: 'text_blocks',
+        tooltip: 'Shows a color picker field',
+      },
+      {
+        type: 'demo_value_input',
+        message0: 'demo value input %1',
+        args0: [{ type: 'input_value', name: 'VALUE', check: 'Number' }],
+        previousStatement: null,
+        nextStatement: null,
+        style: 'logic_blocks',
+        tooltip: 'Shows a value input socket',
+      },
+      {
+        type: 'demo_statement_input',
+        message0: 'demo statement input',
+        message1: 'do %1',
+        args1: [{ type: 'input_statement', name: 'DO' }],
+        previousStatement: null,
+        nextStatement: null,
+        style: 'procedure_blocks',
+        tooltip: 'Shows a statement input socket',
+      },
+      {
+        type: 'demo_number_output',
+        message0: 'demo number %1',
+        args0: [{ type: 'field_number', name: 'VALUE', value: 42 }],
+        output: 'Number',
+        style: 'math_blocks',
+        tooltip: 'Shows a number output connection',
+      },
+      {
+        type: 'demo_boolean_output',
+        message0: 'demo boolean %1',
+        args0: [{ type: 'field_checkbox', name: 'VALUE', checked: true }],
+        output: 'Boolean',
+        style: 'logic_blocks',
+        tooltip: 'Shows a Boolean output connection',
+      },
+      {
+        type: 'demo_inline_inputs',
+        message0: 'demo inline %1 + %2',
+        args0: [
+          { type: 'input_value', name: 'A', check: 'Number' },
+          { type: 'input_value', name: 'B', check: 'Number' },
+        ],
+        inputsInline: true,
+        output: 'Number',
+        style: 'math_blocks',
+        tooltip: 'Shows value inputs arranged inline',
+      },
+      {
+        type: 'demo_stacked_inputs',
+        message0: 'demo stacked inputs',
+        message1: 'first %1',
+        args1: [{ type: 'input_value', name: 'A', check: 'Number' }],
+        message2: 'second %1',
+        args2: [{ type: 'input_value', name: 'B', check: 'Number' }],
+        output: 'Number',
+        style: 'math_blocks',
+        tooltip: 'Shows value inputs arranged on separate rows',
       },
     ]);
 
-    // 2. Define which blocks show up in the left-hand menu (toolbox)
+    // Configure the blocks and example shadow values shown in the bottom
+    // horizontal library.
     const toolbox = {
       kind: 'flyoutToolbox',
       contents: [
@@ -114,12 +227,333 @@
         { kind: 'block', type: 'mascot_start_drawing' },
         { kind: 'block', type: 'mascot_stop_drawing' },
         { kind: 'block', type: 'mascot_set_path_color' },
+        { kind: 'block', type: 'demo_fields' },
+        { kind: 'block', type: 'demo_dropdown' },
+        { kind: 'block', type: 'demo_colour' },
+        {
+          kind: 'block',
+          type: 'demo_value_input',
+          inputs: {
+            VALUE: {
+              shadow: {
+                type: 'math_number',
+                fields: { NUM: 5 },
+              },
+            },
+          },
+        },
+        { kind: 'block', type: 'demo_statement_input' },
+        { kind: 'block', type: 'demo_number_output' },
+        { kind: 'block', type: 'demo_boolean_output' },
+        {
+          kind: 'block',
+          type: 'demo_inline_inputs',
+          inputs: {
+            A: { shadow: { type: 'math_number', fields: { NUM: 2 } } },
+            B: { shadow: { type: 'math_number', fields: { NUM: 3 } } },
+          },
+        },
+        {
+          kind: 'block',
+          type: 'demo_stacked_inputs',
+          inputs: {
+            A: { shadow: { type: 'math_number', fields: { NUM: 2 } } },
+            B: { shadow: { type: 'math_number', fields: { NUM: 3 } } },
+          },
+        },
       ],
     };
 
-    //12-23 Blockly theme
+    // Set flyout height, scroll momentum, zoom limits, and block edge behavior.
+    const FLYOUT_HEIGHT_PX = 62;
+    const MOMENTUM_FRICTION = 0.92;
+    const MIN_VELOCITY = 0.05; // px per ms
+    const MAX_VELOCITY = 2.5;  // px per ms
+    const SAMPLE_WINDOW_MS = 100;
+    const MIN_ZOOM_SCALE = 0.5;
+    const MAX_ZOOM_SCALE = 2.0;
+    const WORKSPACE_OVERSCAN_PX = 1200;
+    const AUTO_PAN_EDGE_PX = 48;
+    const AUTO_PAN_SPEED_PX_PER_MS = 0.6;
+    const SNAPBACK_MARGIN_PX = 12;
+    const VIEW_KEEP_VISIBLE_PX = 48;
+    const VIEW_SNAPBACK_DURATION_MS = 220;
+
+    // Extend Blockly's horizontal flyout with inertial scrolling and a fixed
+    // tray height, while keeping Blockly's normal flyout layout behavior.
+    class FixedHeightHorizontalFlyout extends Blockly.HorizontalFlyout {
+      init(targetWorkspace) {
+        super.init(targetWorkspace);
+        this.momentumRaf_ = null;
+        this.wheelMomentumTimer_ = null;
+        this.wheelSamples_ = [];
+        this.wheelStartX_ = 0;
+        this.activePointerId_ = null;
+        this.scrollSamples_ = [];
+
+        // Measure horizontal movement during a pointer gesture to start
+        // momentum when the gesture ends.
+        this.onPointerDown_ = (event) => {
+          this.stopMomentum_();
+          if (this.activePointerId_ !== null) return;
+          this.activePointerId_ = event.pointerId;
+          this.scrollSamples_ = [
+            { x: this.workspace_.scrollX, t: performance.now() },
+          ];
+        };
+
+        this.onPointerMove_ = (event) => {
+          if (event.pointerId !== this.activePointerId_) return;
+          const now = performance.now();
+          const x = this.workspace_.scrollX;
+          const last = this.scrollSamples_[this.scrollSamples_.length - 1];
+          if (!last || x !== last.x) {
+            this.scrollSamples_.push({ x, t: now });
+          }
+          // Keep only recent samples for a responsive release velocity.
+          const cutoff = now - SAMPLE_WINDOW_MS;
+          while (this.scrollSamples_.length > 2 && this.scrollSamples_[0].t < cutoff) {
+            this.scrollSamples_.shift();
+          }
+        };
+
+        this.onPointerEnd_ = (event) => {
+          if (event.pointerId !== this.activePointerId_) return;
+          this.activePointerId_ = null;
+
+          const now = performance.now();
+          const x = this.workspace_.scrollX;
+          const samples = this.scrollSamples_;
+          samples.push({ x, t: now });
+          this.scrollSamples_ = [];
+
+          // Find the oldest sample inside the velocity window.
+          const cutoff = now - SAMPLE_WINDOW_MS;
+          let start = samples.find((sample) => sample.t >= cutoff) || samples[0];
+          const end = samples[samples.length - 1];
+          const dt = end.t - start.t;
+          const dx = end.x - start.x;
+
+          if (dt <= 0 || Math.abs(dx) < 2) return;
+
+          const velocity = Math.max(
+            -MAX_VELOCITY,
+            Math.min(MAX_VELOCITY, dx / dt),
+          );
+          if (Math.abs(velocity) >= MIN_VELOCITY) {
+            this.startMomentum_(velocity);
+          }
+        };
+
+        // Track the flyout's own wheel scrolling and continue it briefly after
+        // wheel input stops.
+        this.onWheelStart_ = () => {
+          this.stopMomentum_();
+          this.wheelStartX_ = this.workspace_.scrollX;
+        };
+
+        this.onWheel_ = () => {
+          const now = performance.now();
+          const x = this.workspace_.scrollX;
+          const samples = this.wheelSamples_;
+          if (samples.length === 0) {
+            samples.push({ x: this.wheelStartX_, t: now - 32 });
+          }
+          const last = samples[samples.length - 1];
+          if (x !== last.x) {
+            samples.push({ x, t: now });
+          }
+
+          const cutoff = now - SAMPLE_WINDOW_MS;
+          while (samples.length > 2 && samples[0].t < cutoff) {
+            samples.shift();
+          }
+
+          if (this.wheelMomentumTimer_ !== null) {
+            clearTimeout(this.wheelMomentumTimer_);
+          }
+          this.wheelMomentumTimer_ = window.setTimeout(() => {
+            this.wheelMomentumTimer_ = null;
+            const start = samples[0];
+            const end = samples[samples.length - 1];
+            const dt = end.t - start.t;
+            if (dt <= 0) return;
+
+            const velocity = Math.max(
+              -MAX_VELOCITY,
+              Math.min(MAX_VELOCITY, (end.x - start.x) / dt),
+            );
+            if (Math.abs(velocity) >= MIN_VELOCITY) {
+              this.startMomentum_(velocity);
+            }
+            this.wheelSamples_ = [];
+          }, 80);
+        };
+
+        this.svgGroup_.addEventListener('pointerdown', this.onPointerDown_, {
+          capture: true,
+        });
+        this.svgGroup_.addEventListener('wheel', this.onWheelStart_, {
+          capture: true,
+          passive: true,
+        });
+        this.svgGroup_.addEventListener('wheel', this.onWheel_, {
+          passive: true,
+        });
+        window.addEventListener('pointermove', this.onPointerMove_, {
+          capture: true,
+        });
+        window.addEventListener('pointerup', this.onPointerEnd_, {
+          capture: true,
+        });
+        window.addEventListener('pointercancel', this.onPointerEnd_, {
+          capture: true,
+        });
+      }
+
+      // Move the flyout at its current velocity, reducing it each animation
+      // frame until it stops or reaches either scroll boundary.
+      startMomentum_(initialVelocity) {
+        this.stopMomentum_();
+        let velocity = initialVelocity;
+        let lastTime = performance.now();
+
+        const step = (now) => {
+          const dt = Math.min(48, Math.max(0, now - lastTime));
+          lastTime = now;
+
+          const metrics = this.workspace_.getMetrics();
+          const maxScrollX = -metrics.contentLeft;
+          const minScrollX = Math.min(
+            maxScrollX,
+            metrics.viewWidth - metrics.contentWidth - metrics.contentLeft,
+          );
+
+          const currentX = this.workspace_.scrollX;
+          const nextX = Math.max(
+            minScrollX,
+            Math.min(maxScrollX, currentX + velocity * dt),
+          );
+
+          if (Math.abs(nextX - currentX) < 0.1) {
+            this.momentumRaf_ = null;
+            return;
+          }
+
+          this.workspace_.scroll(nextX, this.workspace_.scrollY);
+          velocity *= Math.pow(MOMENTUM_FRICTION, dt / 16.67);
+
+          if (Math.abs(velocity) < MIN_VELOCITY) {
+            this.momentumRaf_ = null;
+            return;
+          }
+
+          this.momentumRaf_ = requestAnimationFrame(step);
+        };
+
+        this.momentumRaf_ = requestAnimationFrame(step);
+      }
+
+      // Stop any pending animation when a new gesture begins or the flyout is
+      // disposed.
+      stopMomentum_() {
+        if (this.momentumRaf_ !== null) {
+          cancelAnimationFrame(this.momentumRaf_);
+          this.momentumRaf_ = null;
+        }
+        if (this.wheelMomentumTimer_ !== null) {
+          clearTimeout(this.wheelMomentumTimer_);
+          this.wheelMomentumTimer_ = null;
+        }
+      }
+
+      // Blockly computes the flyout's natural size; override only its height
+      // so the workspace can use the remaining space.
+      reflowInternal_() {
+        super.reflowInternal_();
+        if (this.height_ === FLYOUT_HEIGHT_PX) return;
+
+        this.height_ = FLYOUT_HEIGHT_PX;
+        this.position();
+        this.targetWorkspace.resizeContents();
+        this.targetWorkspace.recordDragTargets();
+      }
+
+      // Remove the listeners added by this subclass before Blockly disposes it.
+      dispose() {
+        this.stopMomentum_();
+        if (this.svgGroup_ && this.onPointerDown_) {
+          this.svgGroup_.removeEventListener('pointerdown', this.onPointerDown_, {
+            capture: true,
+          });
+        }
+        if (this.svgGroup_ && this.onWheel_) {
+          this.svgGroup_.removeEventListener('wheel', this.onWheel_);
+        }
+        if (this.svgGroup_ && this.onWheelStart_) {
+          this.svgGroup_.removeEventListener('wheel', this.onWheelStart_, {
+            capture: true,
+          });
+        }
+        if (this.onPointerMove_) {
+          window.removeEventListener('pointermove', this.onPointerMove_, {
+            capture: true,
+          });
+        }
+        if (this.onPointerEnd_) {
+          window.removeEventListener('pointerup', this.onPointerEnd_, {
+            capture: true,
+          });
+          window.removeEventListener('pointercancel', this.onPointerEnd_, {
+            capture: true,
+          });
+        }
+        super.dispose();
+      }
+    }
+
+    Blockly.registry.register(
+      Blockly.registry.Type.FLYOUTS_HORIZONTAL_TOOLBOX,
+      'fixed_height',
+      FixedHeightHorizontalFlyout,
+    );
+
+    // Extend the scrollable canvas beyond its blocks so panning can move them
+    // completely outside the visible editor without changing their positions.
+    class OverscannedMetricsManager extends Blockly.MetricsManager {
+      getScrollMetrics(
+        getWorkspaceCoordinates,
+        viewMetrics,
+        contentMetrics,
+      ) {
+        const metrics = super.getScrollMetrics(
+          getWorkspaceCoordinates,
+          viewMetrics,
+          contentMetrics,
+        );
+        const scale = getWorkspaceCoordinates ? this.workspace_.scale : 1;
+        const padding = WORKSPACE_OVERSCAN_PX / scale;
+
+        return {
+          ...metrics,
+          top: metrics.top - padding,
+          left: metrics.left - padding,
+          width: metrics.width + padding * 2,
+          height: metrics.height + padding * 2,
+        };
+      }
+    }
+
+    Blockly.registry.register(
+      Blockly.registry.Type.METRICS_MANAGER,
+      'overscanned',
+      OverscannedMetricsManager,
+    );
+
+    // Define the UFGDG theme colors and block text styling.
     const ufgdgTheme = Blockly.Theme.defineTheme('ufgdg', {
         base: Blockly.Themes.Zelos,
+        // Used only when the toolbox displays categories.
         categoryStyles: {
             logic_category: {colour: '#2f64b0'},
             loop_category: {colour: '#7a44a8'},
@@ -129,6 +563,7 @@
             variable_category: {colour: '#1f7a72'},
             procedure_category: {colour: '#ff6680'},
         },
+        // These names are referenced by each custom block's `style`.
         blockStyles: {
             logic_blocks: {
             colourPrimary: '#2f64b0',
@@ -166,6 +601,7 @@
             colourTertiary: '#ffccdd',
             },
         },
+        // Colors for the workspace, library, flyout, and other UI elements.
         componentStyles: {
             workspaceBackgroundColour: '#F7F8FC',
             toolboxBackgroundColour: '#FFFFFF',
@@ -179,21 +615,290 @@
             insertionMarkerOpacity: 0.35,
             cursorColour: '#FA4616',
             blackBackground: '#17233C',
+            selectedGlowColour: '#00e6ff',
+            selectedGlowOpacity: 0.7,
         },
+        // Text styling for labels displayed on blocks.
         fontStyle: {
-            family: 'Arial, sans-serif',
+            family: 'Google Sans, sans-serif',
             weight: '600',
             size: 12,
         },
     });
 
+    // Create the workspace with a bottom horizontal toolbox, touch navigation,
+    // and the custom fixed-height flyout.
     const workspace = Blockly.inject('blocklyDiv', {
         toolbox,
+        horizontalLayout: true, // Lay out library blocks in a horizontal row.
+        toolboxPosition: 'end', // Put the library at the bottom of the WebView.
         renderer: 'zelos',
+        rendererOverrides: {
+            CORNER_RADIUS: 10, // Round the corners of rendered blocks.
+        },
+        plugins: {
+            flyoutsHorizontalToolbox: 'fixed_height', // Custom height and scroll momentum.
+            metricsManager: 'overscanned', // Extra panning space beyond the blocks.
+        },
         theme: ufgdgTheme,
+        move: {
+            drag: true, // Drag empty workspace background to pan.
+            scrollbars: { horizontal: true, vertical: true }, // Enable panning on both axes.
+        },
+        zoom: {
+            startScale: 0.9,
+            minScale: MIN_ZOOM_SCALE,
+            maxScale: MAX_ZOOM_SCALE,
+            pinch: true,
+        },
     });
 
-    // A helper function Flutter can call to grab the blocks as JSON
+    let lastBlockDragMoveAt = null;
+
+    function getWorkspaceViewportOnScreen() {
+      const container = document.getElementById('blocklyDiv').getBoundingClientRect();
+      const metricsManager = workspace.getMetricsManager();
+      const absolute = metricsManager.getAbsoluteMetrics();
+      const view = metricsManager.getViewMetrics();
+      const left = container.left + absolute.left;
+      const top = container.top + absolute.top;
+
+      return {
+        left,
+        top,
+        right: left + view.width,
+        bottom: top + view.height,
+      };
+    }
+
+    function getEdgePanVelocity(position, start, end) {
+      if (position < start + AUTO_PAN_EDGE_PX) {
+        const intensity = Math.min(1, (start + AUTO_PAN_EDGE_PX - position) / AUTO_PAN_EDGE_PX);
+        return intensity * AUTO_PAN_SPEED_PX_PER_MS;
+      }
+      if (position > end - AUTO_PAN_EDGE_PX) {
+        const intensity = Math.min(1, (position - (end - AUTO_PAN_EDGE_PX)) / AUTO_PAN_EDGE_PX);
+        return -intensity * AUTO_PAN_SPEED_PX_PER_MS;
+      }
+      return 0;
+    }
+
+    // Pan the workspace as a dragged block approaches the visible edge.
+    document.addEventListener('pointermove', (event) => {
+      const draggedBlock = workspace.getParentSvg().querySelector('.blocklyDragging');
+      if (!draggedBlock) {
+        lastBlockDragMoveAt = null;
+        return;
+      }
+
+      const now = performance.now();
+      const elapsed = lastBlockDragMoveAt === null
+        ? 16.67
+        : Math.min(32, now - lastBlockDragMoveAt);
+      lastBlockDragMoveAt = now;
+
+      const viewport = getWorkspaceViewportOnScreen();
+      const velocityX = getEdgePanVelocity(event.clientX, viewport.left, viewport.right);
+      const velocityY = getEdgePanVelocity(event.clientY, viewport.top, viewport.bottom);
+      if (velocityX || velocityY) {
+        workspace.scroll(
+          workspace.scrollX + velocityX * elapsed,
+          workspace.scrollY + velocityY * elapsed,
+        );
+      }
+    }, true);
+
+    const stopBlockAutoPan = () => {
+      lastBlockDragMoveAt = null;
+    };
+    document.addEventListener('pointerup', stopBlockAutoPan, true);
+    document.addEventListener('pointercancel', stopBlockAutoPan, true);
+
+    // Keep a dropped block stack within the visible workspace bounds.
+    let isSnappingBlockIntoView = false;
+    workspace.addChangeListener((event) => {
+      if (isSnappingBlockIntoView || event.type !== Blockly.Events.BLOCK_MOVE) {
+        return;
+      }
+
+      const movedBlock = workspace.getBlockById(event.blockId);
+      if (!movedBlock) return;
+
+      const block = movedBlock.getRootBlock();
+      const blockBounds = block.getBoundingRectangle();
+      const view = workspace.getMetricsManager().getViewMetrics(true);
+      const margin = SNAPBACK_MARGIN_PX / workspace.scale;
+      const left = view.left + margin;
+      const top = view.top + margin;
+      const right = view.left + view.width - margin;
+      const bottom = view.top + view.height - margin;
+      const blockWidth = blockBounds.right - blockBounds.left;
+      const blockHeight = blockBounds.bottom - blockBounds.top;
+
+      const dx = blockWidth > right - left
+        ? left - blockBounds.left
+        : blockBounds.left < left
+          ? left - blockBounds.left
+          : blockBounds.right > right
+            ? right - blockBounds.right
+            : 0;
+      const dy = blockHeight > bottom - top
+        ? top - blockBounds.top
+        : blockBounds.top < top
+          ? top - blockBounds.top
+          : blockBounds.bottom > bottom
+            ? bottom - blockBounds.bottom
+            : 0;
+
+      if (dx || dy) {
+        isSnappingBlockIntoView = true;
+        try {
+          block.moveBy(dx, dy, ['inbounds']);
+        } finally {
+          isSnappingBlockIntoView = false;
+        }
+      }
+    });
+
+    // Snap the workspace camera back so blocks cannot be scrolled completely
+    // off-screen.
+    let viewSnapRaf = null;
+    let viewSnapWheelTimer = null;
+
+    function stopViewSnapBack() {
+      if (viewSnapRaf !== null) {
+        cancelAnimationFrame(viewSnapRaf);
+        viewSnapRaf = null;
+      }
+      if (viewSnapWheelTimer !== null) {
+        clearTimeout(viewSnapWheelTimer);
+        viewSnapWheelTimer = null;
+      }
+    }
+
+    function getAllBlocksBounds() {
+      const blocks = workspace.getTopBlocks(false);
+      if (!blocks.length) return null;
+
+      let left = Infinity;
+      let top = Infinity;
+      let right = -Infinity;
+      let bottom = -Infinity;
+
+      for (const block of blocks) {
+        if (block.isInFlyout) continue;
+        const rect = block.getBoundingRectangle();
+        left = Math.min(left, rect.left);
+        top = Math.min(top, rect.top);
+        right = Math.max(right, rect.right);
+        bottom = Math.max(bottom, rect.bottom);
+      }
+
+      if (!Number.isFinite(left)) return null;
+      return { left, top, right, bottom };
+    }
+
+    function getClampedScrollTarget() {
+      const bounds = getAllBlocksBounds();
+      if (!bounds) return null;
+
+      const scale = workspace.scale;
+      const view = workspace.getMetricsManager().getViewMetrics(true);
+      const blockWidth = bounds.right - bounds.left;
+      const blockHeight = bounds.bottom - bounds.top;
+
+      // Ensure at least a portion of the blocks remains visible, without
+      // demanding more than half the block size or viewport size.
+      const keepX = Math.min(
+        VIEW_KEEP_VISIBLE_PX / scale,
+        blockWidth * 0.5,
+        view.width * 0.5,
+      );
+      const keepY = Math.min(
+        VIEW_KEEP_VISIBLE_PX / scale,
+        blockHeight * 0.5,
+        view.height * 0.5,
+      );
+
+      let shiftX = 0;
+      if (bounds.right < view.left + keepX) {
+        shiftX = view.left + keepX - bounds.right;
+      } else if (bounds.left > view.left + view.width - keepX) {
+        shiftX = view.left + view.width - keepX - bounds.left;
+      }
+
+      let shiftY = 0;
+      if (bounds.bottom < view.top + keepY) {
+        shiftY = view.top + keepY - bounds.bottom;
+      } else if (bounds.top > view.top + view.height - keepY) {
+        shiftY = view.top + view.height - keepY - bounds.top;
+      }
+
+      if (Math.abs(shiftX) < 0.5 && Math.abs(shiftY) < 0.5) {
+        return null;
+      }
+
+      return {
+        x: workspace.scrollX + shiftX * scale,
+        y: workspace.scrollY + shiftY * scale,
+      };
+    }
+
+    function snapViewToBlocks() {
+      stopViewSnapBack();
+      const target = getClampedScrollTarget();
+      if (!target) return;
+
+      const startX = workspace.scrollX;
+      const startY = workspace.scrollY;
+      const startTime = performance.now();
+
+      const step = (now) => {
+        const t = Math.min(1, (now - startTime) / VIEW_SNAPBACK_DURATION_MS);
+        const eased = 1 - Math.pow(1 - t, 3); // cubic ease-out
+        workspace.scroll(
+          startX + (target.x - startX) * eased,
+          startY + (target.y - startY) * eased,
+        );
+        if (t < 1) {
+          viewSnapRaf = requestAnimationFrame(step);
+        } else {
+          viewSnapRaf = null;
+        }
+      };
+
+      viewSnapRaf = requestAnimationFrame(step);
+    }
+
+    const parentSvg = workspace.getParentSvg();
+    parentSvg.addEventListener('pointerdown', stopViewSnapBack, {
+      capture: true,
+    });
+    parentSvg.addEventListener('wheel', () => {
+      stopViewSnapBack();
+      viewSnapWheelTimer = setTimeout(() => {
+        viewSnapWheelTimer = null;
+        snapViewToBlocks();
+      }, 120);
+    }, { passive: true });
+
+    const scheduleSnapOnPointerEnd = () => {
+      // Wait one tick so Blockly finishes ending any drag/pan before clamping.
+      setTimeout(() => {
+        if (!workspace.isDragging()) {
+          snapViewToBlocks();
+        }
+      }, 0);
+    };
+    window.addEventListener('pointerup', scheduleSnapOnPointerEnd, {
+      capture: true,
+    });
+    window.addEventListener('pointercancel', scheduleSnapOnPointerEnd, {
+      capture: true,
+    });
+
+    // Flutter calls this function to read the current workspace as serialized
+    // Blockly JSON.
     function getWorkspaceJson() {
       const data = Blockly.serialization.workspaces.save(workspace);
       return JSON.stringify(data);

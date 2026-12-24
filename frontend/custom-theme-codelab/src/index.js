@@ -92,6 +92,9 @@ const blocklyDiv = document.getElementById('blocklyDiv');
 const ws = Blockly.inject(blocklyDiv, {
   toolbox,
   renderer: 'zelos',
+  // rendererOverrides: {
+  //   CORNER_RADIUS: 10,
+  // },
   theme: ufgdgTheme,
 });
 
