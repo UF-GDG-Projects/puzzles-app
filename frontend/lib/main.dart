@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'screens/game_screen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -12,7 +13,8 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: '',
-      home: const MyHomePage(title: 'Home Page'),
+      // home: const MyHomePage(title: 'Home Page'), //original 12-23
+      home: const GameScreen(), //new 12-23
     );
   }
 }

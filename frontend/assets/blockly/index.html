@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Loads the Blockly library -->
+  <script src="https://unpkg.com/blockly/blockly.min.js"></script>
+  <style>
+    html, body, #blocklyDiv {
+      height: 100%;
+      width: 100%;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <div id="blocklyDiv"></div>
+
+  <script>
+    // 1. Define custom mascot blocks
+    Blockly.common.defineBlocksWithJsonArray([
+      {
+        type: 'mascot_move_up',
+        message0: 'move up',
+        previousStatement: null,
+        nextStatement: null,
+        colour: 210,
+        tooltip: 'Move the mascot one step up',
+      },
+      {
+        type: 'mascot_move_down',
+        message0: 'move down',
+        previousStatement: null,
+        nextStatement: null,
+        colour: 210,
+        tooltip: 'Move the mascot one step down',
+      },
+      {
+        type: 'mascot_move_left',
+        message0: 'move left',
+        previousStatement: null,
+        nextStatement: null,
+        colour: 210,
+        tooltip: 'Move the mascot one step left',
+      },
+      {
+        type: 'mascot_move_right',
+        message0: 'move right',
+        previousStatement: null,
+        nextStatement: null,
+        colour: 210,
+        tooltip: 'Move the mascot one step right',
+      },
+      {
+        type: 'mascot_start_drawing',
+        message0: 'start drawing path',
+        previousStatement: null,
+        nextStatement: null,
+        colour: 160,
+        tooltip: 'Start drawing a path behind the mascot',
+      },
+      {
+        type: 'mascot_stop_drawing',
+        message0: 'stop drawing path',
+        previousStatement: null,
+        nextStatement: null,
+        colour: 160,
+        tooltip: 'Stop drawing a path behind the mascot',
+      },
+      {
+        type: 'mascot_set_path_color',
+        message0: 'set path color to %1',
+        args0: [
+          {
+            type: 'field_dropdown',
+            name: 'COLOR',
+            options: [
+              ['red', '#e53935'],
+              ['blue', '#1e88e5'],
+              ['green', '#43a047'],
+              ['yellow', '#fdd835'],
+              ['purple', '#8e24aa'],
+              ['orange', '#fb8c00'],
+              ['black', '#212121'],
+            ],
+          },
+        ],
+        previousStatement: null,
+        nextStatement: null,
+        colour: 290,
+        tooltip: 'Change the color of the path the mascot draws',
+      },
+    ]);
+
+    // 2. Define which blocks show up in the left-hand menu (toolbox)
+    const toolbox = {
+      kind: 'flyoutToolbox',
+      contents: [
+        { kind: 'block', type: 'mascot_move_up' },
+        { kind: 'block', type: 'mascot_move_down' },
+        { kind: 'block', type: 'mascot_move_left' },
+        { kind: 'block', type: 'mascot_move_right' },
+        {
+          kind: 'block',
+          type: 'controls_repeat_ext',
+          inputs: {
+            TIMES: {
+              shadow: {
+                type: 'math_number',
+                fields: { NUM: 3 },
+              },
+            },
+          },
+        },
+        { kind: 'block', type: 'mascot_start_drawing' },
+        { kind: 'block', type: 'mascot_stop_drawing' },
+        { kind: 'block', type: 'mascot_set_path_color' },
+      ],
+    };
+
+    //12-23 Blockly theme
+    const ufgdgTheme = Blockly.Theme.defineTheme('ufgdg', {
+        base: Blockly.Themes.Zelos,
+        categoryStyles: {
+            logic_category: {colour: '#2f64b0'},
+            loop_category: {colour: '#7a44a8'},
+            math_category: {colour: '#d9a867'},
+            text_category: {colour: '#d9a867'},
+            list_category: {colour: '#1f7a72'},
+            variable_category: {colour: '#1f7a72'},
+            procedure_category: {colour: '#ff6680'},
+        },
+        blockStyles: {
+            logic_blocks: {
+            colourPrimary: '#2f64b0',
+            colourSecondary: '#6d93c8',
+            colourTertiary: '#acc1df',
+            },
+            loop_blocks: {
+            colourPrimary: '#7a44a8',
+            colourSecondary: '#9b68c0',
+            colourTertiary: '#c5a5e0',
+            },
+            math_blocks: {
+            colourPrimary: '#d9a867',
+            colourSecondary: '#e6c79c',
+            colourTertiary: '#f2e6d1',
+            },
+            text_blocks: {
+            colourPrimary: '#d9a867',
+            colourSecondary: '#e6c79c',
+            colourTertiary: '#f2e6d1',
+            },
+            list_blocks: {
+            colourPrimary: '#1f7a72',
+            colourSecondary: '#4f9d9d',
+            colourTertiary: '#80c3c3',
+            },
+            variable_blocks: {
+            colourPrimary: '#1f7a72',
+            colourSecondary: '#4f9d9d',
+            colourTertiary: '#80c3c3',
+            },
+            procedure_blocks: {
+            colourPrimary: '#ff6680',
+            colourSecondary: '#ff99b3',
+            colourTertiary: '#ffccdd',
+            },
+        },
+        componentStyles: {
+            workspaceBackgroundColour: '#F7F8FC',
+            toolboxBackgroundColour: '#FFFFFF',
+            toolboxForegroundColour: '#17233C',
+            flyoutBackgroundColour: '#EEF2FA',
+            flyoutForegroundColour: '#17233C',
+            flyoutOpacity: 1,
+            scrollbarColour: '#0021A5',
+            scrollbarOpacity: 0.35,
+            insertionMarkerColour: '#FA4616',
+            insertionMarkerOpacity: 0.35,
+            cursorColour: '#FA4616',
+            blackBackground: '#17233C',
+        },
+        fontStyle: {
+            family: 'Arial, sans-serif',
+            weight: '600',
+            size: 12,
+        },
+    });
+
+    const workspace = Blockly.inject('blocklyDiv', {
+        toolbox,
+        renderer: 'zelos',
+        theme: ufgdgTheme,
+    });
+
+    // A helper function Flutter can call to grab the blocks as JSON
+    function getWorkspaceJson() {
+      const data = Blockly.serialization.workspaces.save(workspace);
+      return JSON.stringify(data);
+    }
+  </script>
+</body>
+</html>
